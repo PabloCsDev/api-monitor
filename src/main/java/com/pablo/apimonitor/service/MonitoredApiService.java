@@ -1,6 +1,7 @@
 package com.pablo.apimonitor.service;
 
 import com.pablo.apimonitor.domain.MonitoredApi;
+import com.pablo.apimonitor.dto.MonitoredApiRequest;
 import com.pablo.apimonitor.repository.MonitoredApiRepository;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +16,12 @@ public class MonitoredApiService {
         this.repository = repository;
     }
 
-    public MonitoredApi create(MonitoredApi api) {
+    public MonitoredApi create(MonitoredApiRequest request) {
+        MonitoredApi api = new MonitoredApi();
+        api.setName(request.getName());
+        api.setUrl(request.getUrl());
+        api.setActive(true);
+
         return repository.save(api);
     }
 

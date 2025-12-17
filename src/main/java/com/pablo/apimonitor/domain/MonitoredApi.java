@@ -20,6 +20,11 @@ public class MonitoredApi {
     @Column(nullable = false)
     private boolean active = true;
 
+    // 🔽 ADICIONE AQUI 🔽
+    private Boolean online;
+
+    private LocalDateTime lastChecked;
+
     private LocalDateTime createdAt = LocalDateTime.now();
 
     // getters e setters
@@ -39,6 +44,14 @@ public class MonitoredApi {
         return active;
     }
 
+    public Boolean getOnline() {
+        return online;
+    }
+
+    public LocalDateTime getLastChecked() {
+        return lastChecked;
+    }
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -53,5 +66,13 @@ public class MonitoredApi {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public void setOnline(Boolean online) {
+        this.online = online;
+    }
+
+    public void setLastChecked(LocalDateTime lastChecked) {
+        this.lastChecked = lastChecked;
     }
 }

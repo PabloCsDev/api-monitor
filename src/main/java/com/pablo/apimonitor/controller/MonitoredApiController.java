@@ -1,8 +1,9 @@
 package com.pablo.apimonitor.controller;
 
 import com.pablo.apimonitor.domain.MonitoredApi;
-import com.pablo.apimonitor.repository.MonitoredApiRepository;
+import com.pablo.apimonitor.dto.MonitoredApiRequest;
 import com.pablo.apimonitor.service.MonitoredApiService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,8 +19,8 @@ public class MonitoredApiController {
     }
 
     @PostMapping
-    public MonitoredApi create(@RequestBody MonitoredApi api) {
-        return service.create(api);
+    public MonitoredApi create(@Valid @RequestBody MonitoredApiRequest request) {
+        return service.create(request);
     }
 
     @GetMapping
